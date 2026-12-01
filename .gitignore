@@ -1,0 +1,7 @@
+.alpackages/
+.snapshots/
+*.app
+.vscode/launch.json
+*.flf
+*.bclicense
+.env
