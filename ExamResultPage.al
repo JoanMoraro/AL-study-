@@ -152,6 +152,19 @@ page 50210 "Exam Results"
                     ExportResults();
                 end;
             }
+
+            action(PrintRanking)
+            {
+                Caption = 'Print Class Ranking';
+                ApplicationArea = All;
+                Image = Report;
+
+                trigger OnAction()
+                begin
+                    Report.Run(Report::"Class Ranking");
+                end;
+            }
+
         }
 
 

@@ -88,4 +88,5 @@ codeunit 50200 "Results Management"
         if GradeSetup.FindLast() then
             exit(GradeSetup.Grade);
     end;
+
 }

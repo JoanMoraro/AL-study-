@@ -11,7 +11,10 @@ table 50206 "Student"
         {
             Caption = 'No.';
             NotBlank = true;
+            TableRelation = "No. Series";
+
         }
+
         field(2; Name; Text[100])
         {
             Caption = 'Name';
@@ -36,4 +39,17 @@ table 50206 "Student"
         key(PK; "No.") { Clustered = true; }
         key(Class; "Class Code") { }
     }
+
+    trigger OnInsert()
+    var
+        SchoolSetup: Record "School Setup";
+        NoSeries: Codeunit "No. Series";
+    begin
+        if "No." = '' then begin
+            if not SchoolSetup.Get() then
+                Error('Open School Setup and choose a Student Nos. series first.');
+            SchoolSetup.TestField("Student Nos.");
+            "No." := NoSeries.GetNextNo(SchoolSetup."Student Nos.");
+        end;
+    end;
 }
