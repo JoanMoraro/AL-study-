@@ -89,4 +89,24 @@ codeunit 50200 "Results Management"
             exit(GradeSetup.Grade);
     end;
 
+
+    procedure GenerateMarkLines(ExamCode: Code[20]; SubjectCode: Code[20]; ClassCode: Code[20])
+    var
+        Student: Record Student;
+        Mark: Record "Student Mark";
+    begin
+        Student.SetRange("Class Code", ClassCode);
+        Student.SetRange(Left, false);
+        if Student.FindSet() then
+            repeat
+                if not Mark.Get(ExamCode, Student."No.", SubjectCode) then begin
+                    Mark.Init();
+                    Mark."Exam Code" := ExamCode;
+                    Mark."Student No." := Student."No.";
+                    Mark."Subject Code" := SubjectCode;
+                    Mark.Insert(true);
+                end;
+            until Student.Next() = 0;
+    end;
+
 }

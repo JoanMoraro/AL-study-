@@ -50,6 +50,16 @@ table 50209 "Student Mark"
             CalcFormula = lookup("Student".Name where("No." = field("Student No.")));
             Editable = false;
         }
+        field(7; "Class Code"; Code[20])
+        {
+            FieldClass = FlowField;
+            CalcFormula = lookup(Student."Class Code" where("No." = field("Student No.")));
+            Editable = false;
+        }
+        field(8; Entered; Boolean)
+        {
+            Editable = false;
+        }
     }
 
     keys

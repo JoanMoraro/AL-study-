@@ -35,6 +35,7 @@ page 50210 "Exam Results"
                         ApplyFilters();
                     end;
                 }
+
             }
 
             group(Statistics)
@@ -98,16 +99,16 @@ page 50210 "Exam Results"
             {
                 Editable = false;
 
-                field("Exam Code"; Rec."Exam Code") { ApplicationArea = All; }
-                field("Exam Name"; Rec."Exam Name") { ApplicationArea = All; }
-                field("Class Code"; Rec."Class Code") { ApplicationArea = All; }
+                field("Exam Code"; Rec."Exam Code") { ApplicationArea = All; Visible = false; }
+                field("Exam Name"; Rec."Exam Name") { ApplicationArea = All; Visible = false; }
+                field("Class Code"; Rec."Class Code") { ApplicationArea = All; Visible = false; }
                 field("Class Rank"; Rec."Class Rank") { ApplicationArea = All; }
                 field("Student No."; Rec."Student No.") { ApplicationArea = All; }
                 field("Student Name"; Rec."Student Name") { ApplicationArea = All; }
                 field(Total; Rec.Total) { ApplicationArea = All; }
                 field("Average %"; Rec."Average %") { ApplicationArea = All; }
                 field(Grade; Rec.Grade) { ApplicationArea = All; }
-                field("Subjects Counted"; Rec."Subjects Counted") { ApplicationArea = All; }
+                field("Subjects Counted"; Rec."Subjects Counted") { ApplicationArea = All; Visible = false; }
             }
         }
     }
@@ -173,6 +174,7 @@ page 50210 "Exam Results"
     var
         ExamCodeFilter: Code[20];
         ClassCodeFilter: Code[20];
+        SubjectCodeFilter: Code[20];
         StudentCount: Integer;
         ClassMean: Decimal;
         HighestAvg: Decimal;

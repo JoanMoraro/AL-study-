@@ -5,6 +5,7 @@ page 50202 "Exam List"
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "Exam";
+    CardPageId = "Exam Card";
 
     layout
     {
